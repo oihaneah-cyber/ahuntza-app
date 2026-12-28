@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHUNTZA</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#062e17">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<script>
+// Desde el icono se abre AHUNTZA directamente; en una pestaña normal se ve la página para instalarla.
+const DESTINO = 'https://claude.ai/artifact/9FvbgXKciVtoQFAKbdBSZA';
+const desdeIcono = new URLSearchParams(location.search).has('abrir') || matchMedia('(display-mode: standalone)').matches;
+if (desdeIcono) location.replace(DESTINO);
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#062e17;color:#fffef9;font:18px/1.5 system-ui,sans-serif;text-align:center}
+img{width:min(56vw,230px);height:auto;border-radius:50%}
+h1{margin:0;font-size:40px;line-height:1;font-weight:900;font-style:italic}
+.boton{display:block;width:100%;max-width:320px;padding:15px;border:3px solid #101a11;border-radius:16px;background:#a8ed45;color:#101a11;font:800 19px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.boton.claro{background:#fffef9}
+.boton:focus-visible{outline:3px solid #fff;outline-offset:3px}
+p{margin:0;max-width:340px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="icono-512.png" alt="Cabra de AHUNTZA" width="230" height="230">
+<h1>AHUNTZA</h1>
+<button class="boton" id="instalar" type="button" hidden>Poner en el móvil</button>
+<p id="ayuda">Para ponerla en el móvil: toca <b>⋮</b> arriba, después <b>«Instalar y crear acceso…»</b> y <b>«Instalar»</b>.</p>
+<a class="boton claro" id="abrir" href="https://claude.ai/artifact/9FvbgXKciVtoQFAKbdBSZA">Abrir AHUNTZA</a>
+<script>
+const $ = id => document.getElementById(id);
+if (desdeIcono) { $('ayuda').textContent = 'Abriendo… Si no se abre sola, toca el botón.'; }
+else history.replaceState(null, '', '?abrir=1'); // un acceso directo hecho a mano también abrirá AHUNTZA
+let aviso = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); aviso = e; if (!desdeIcono) $('instalar').hidden = false; });
+$('instalar').onclick = async () => { if (!aviso) return; aviso.prompt(); await aviso.userChoice; aviso = null; $('instalar').hidden = true; };
+addEventListener('appinstalled', () => { $('ayuda').textContent = '¡Listo! Busca la cabra en la pantalla de inicio.'; });
+</script>
+</body>
+</html>
